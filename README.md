@@ -1,77 +1,73 @@
-# AI Resume Screening & Job Matching Assistant
+# Resume Screening & Job Matching System
 
 ## Project Overview
 
 Recruiters often receive hundreds of resumes for a single job opening, making manual screening time-consuming and inefficient.
 
-This project automates the initial resume screening process using Natural Language Processing (NLP) techniques. Users can upload a resume PDF and paste a job description, and the application will:
+This project automates the initial resume screening process by extracting skills from uploaded resumes and comparing them with skills found in a job description.
 
-- Extract skills from the resume
-- Extract required skills from the job description
-- Calculate a match score
-- Identify missing skills
-- Generate hiring recommendations
+The application helps identify candidate-job fit by calculating a match score, highlighting matched skills, and identifying missing skills.
 
-The application is built using Python, NLP techniques, and Streamlit.
+Built using Python, NLP techniques, PDF parsing, and Streamlit.
 
 ---
 
-## Live Demo
+## Problem Statement
 
-### Streamlit App
+Manual resume screening presents several challenges:
 
-```text
-(Add Streamlit Deployment URL Here)
-```
+* High volume of applications
+* Time-consuming candidate evaluation
+* Skill mismatch detection
+* Inconsistent screening processes
 
----
-
-## Business Problem
-
-Recruiters and hiring managers spend significant time reviewing resumes manually.
-
-Challenges include:
-
-- High volume of applications
-- Skill mismatch
-- Manual filtering
-- Slow hiring process
-
-This application helps by automatically evaluating candidate suitability based on skills mentioned in resumes and job descriptions.
+This application provides a simple automated solution that compares candidate skills against job requirements and generates an objective match score.
 
 ---
 
 ## Project Workflow
 
-```text
-Resume PDF
-      +
-Job Description
-      ↓
+Resume PDF Upload
+
+↓
+
 PDF Text Extraction
-      ↓
+
+↓
+
 Skill Extraction
-      ↓
+
+↓
+
+Job Description Skill Extraction
+
+↓
+
 Skill Matching
-      ↓
+
+↓
+
 Match Score Calculation
-      ↓
-Missing Skill Analysis
-      ↓
-Hiring Recommendation
-```
+
+↓
+
+Missing Skill Identification
+
+↓
+
+Candidate Recommendation
 
 ---
 
 ## Technologies Used
 
-- Python
-- Pandas
-- Regular Expressions (Regex)
-- PyPDF2
-- Streamlit
-- NLP Concepts
-- Git & GitHub
+* Python
+* Pandas
+* Regular Expressions (Regex)
+* PyPDF2
+* Streamlit
+* Git
+* GitHub
 
 ---
 
@@ -79,274 +75,280 @@ Hiring Recommendation
 
 ### Resume Upload
 
-Upload resume in PDF format.
+Upload candidate resumes in PDF format.
 
 ### Job Description Input
 
 Paste any job description directly into the application.
 
-### Automatic Skill Extraction
+### Skill Extraction
 
-Detects skills such as:
+Automatically detects common technical skills including:
 
-- Python
-- SQL
-- Machine Learning
-- Deep Learning
-- Pandas
-- NumPy
-- Scikit-Learn
-- TensorFlow
-- PyTorch
-- AWS
-- Docker
-- Git
-- Power BI
-- Tableau
-- Excel
+* Python
+* SQL
+* Machine Learning
+* Deep Learning
+* Pandas
+* NumPy
+* Scikit-Learn
+* TensorFlow
+* PyTorch
+* AWS
+* Docker
+* Git
+* Tableau
+* Power BI
+* Excel
 
 ### Skill Matching
 
 Identifies:
 
-- Matched Skills
-- Missing Skills
+* Matched Skills
+* Missing Skills
 
 ### Match Score
 
-Calculates candidate-job fit percentage.
+Calculates percentage fit between resume and job description.
 
 ### Recommendation Engine
 
-Provides hiring recommendations based on score.
+Provides a recommendation based on the candidate's match score.
 
 ---
 
-# Example Output
+## Example Output
 
-## Job Description Skills
+### Resume Skills
 
-```text
-Python
-SQL
-Machine Learning
-AWS
-Docker
-Scikit-Learn
-Git
-```
+* Python
+* SQL
+* Machine Learning
+* Tableau
+* Excel
 
-## Resume Skills
+### Job Description Skills
 
-```text
-Python
-SQL
-Machine Learning
-Excel
-Tableau
-```
+* Python
+* SQL
+* Machine Learning
+* AWS
+* Docker
+* Git
+* Pandas
+* Scikit-Learn
+* Deep Learning
 
-## Results
+### Results
 
-```text
 Match Score: 44.44%
 
 Matched Skills:
-- Python
-- SQL
-- Machine Learning
+
+* Python
+* SQL
+* Machine Learning
 
 Missing Skills:
-- AWS
-- Docker
-- Scikit-Learn
-- Git
+
+* AWS
+* Docker
+* Git
+* Pandas
+* Scikit-Learn
+* Deep Learning
 
 Recommendation:
+
 Candidate requires additional skill development.
-```
 
 ---
 
-# Project Structure
+## Project Structure
 
-```text
-PJ_11_AI_Resume_Screener/
+PJ_11_Resume_Screening_System/
 
 │
-├── app_v2.py
+
+├── app.py
+
 ├── requirements.txt
+
 ├── README.md
+
 │
-|
-│
+
 ├── notebooks/
-│   └── resume_screening.ipynb
+
+│ └── resume_screening.ipynb
+
 │
+
+│
+
 └── assets/
-    ├── resume_upload.png
-    └── result.png
-```
+
+├── resume_upload.png
+
+└── result.png
 
 ---
 
-# Core Components
+## Core Components
 
-## PDF Text Extraction
+### PDF Parsing
 
-The application extracts text from uploaded PDF resumes using PyPDF2.
+Extracts text from uploaded resumes using PyPDF2.
 
-```python
-PdfReader()
-```
+### Skill Extraction Engine
 
----
+Uses regular expressions and a predefined skill dictionary to identify relevant technical skills.
 
-## Skill Extraction Engine
+### Skill Matching
 
-A rule-based NLP approach identifies skills from resume and job description text.
+Compares extracted resume skills against job description requirements.
 
-Example:
+### Match Score Calculation
 
-```python
-extract_skills(text)
-```
+Formula:
 
-Output:
+Match Score =
 
-```python
-['python', 'sql', 'machine learning']
-```
+(Number of Matched Skills / Number of Job Skills)
 
----
+× 100
 
+### Recommendation Logic
 
-
-# Sample Application Screenshots
-
-## Resume Upload
-
-assets\resume_upload.png
+* Score ≥ 80% → Strong Candidate
+* Score ≥ 60% → Potential Candidate
+* Score < 60% → Needs Skill Development
 
 ---
 
-## Results Page
+## Sample Screenshots
 
-assets\result.png
+### Home Page
+
+
+![alt text](assets/resume_upload.png)
+
+### Results Page
+
+![assets/result.png](assets/result.png)
 
 ---
 
-# Real-World Applications
+## Real-World Applications
 
-This solution can be used for:
+### Recruitment
+
+* Resume Screening
+* Candidate Shortlisting
 
 ### Human Resources
 
-- Resume Screening
-- Candidate Ranking
-
-### Recruitment Agencies
-
-- Talent Matching
-- Hiring Automation
+* Skill Gap Analysis
+* Hiring Support
 
 ### Job Portals
 
-- Resume Evaluation
-- Skill Gap Analysis
+* Resume Evaluation
+* Candidate Ranking
 
 ### Corporate Hiring
 
-- Internal Recruitment
-- Employee Skill Assessment
+* Internal Candidate Assessment
 
 ---
 
-# Future Improvements
+## Current Limitations
 
-Potential upgrades include:
+This project uses rule-based skill matching.
 
-### AI-Powered Skill Extraction
+It does not currently support:
 
-Using:
+* Semantic skill matching
+* Synonym detection
+* Embedding-based similarity
+* Large Language Models (LLMs)
+* Generative AI recommendations
 
-- spaCy
-- Transformers
-- Hugging Face Models
+For example:
+
+Machine Learning ≠ ML
+
+AWS ≠ Amazon Web Services
+
+unless explicitly defined in the skill dictionary.
+
+---
+
+## Future Improvements
+
+Planned upgrades include:
 
 ### Semantic Matching
 
-Instead of keyword matching:
+Using Sentence Transformers
 
-```text
-Machine Learning
-≈
-ML
-```
+### Vector Search
+
+Using FAISS
 
 ### LLM Integration
 
-Using:
+Using GPT, Gemini, or Llama
 
-- OpenAI GPT
-- Llama
-- Gemini
+### Resume Summarization
 
-Generate:
+Automatic candidate profile generation
 
-- Resume Summary
-- Candidate Feedback
-- Interview Readiness Assessment
+### Learning Recommendations
+
+Personalized upskilling suggestions
 
 ### ATS Scoring
 
-Implement a professional Applicant Tracking System score.
-
-### Job Recommendation Engine
-
-Recommend jobs based on candidate skills.
-
-### Multi-Resume Ranking
-
-Compare multiple resumes against a single job description.
+Advanced candidate ranking system
 
 ---
 
-# Skills Demonstrated
+## Skills Demonstrated
 
-- Natural Language Processing (NLP)
-- PDF Processing
-- Text Mining
-- Regex Pattern Matching
-- Skill Extraction
-- Resume Parsing
-- Streamlit Development
-- Python Programming
-- Git & GitHub
-- AI Application Development
+* Natural Language Processing (NLP)
+* Text Extraction
+* PDF Processing
+* Regex Pattern Matching
+* Streamlit Development
+* Python Programming
+* Data Processing
+* Git & GitHub
 
 ---
 
-# Learning Outcomes
+## Learning Outcomes
 
 Through this project I learned:
 
-- Building NLP-based applications
-- Parsing PDF documents
-- Extracting structured information from unstructured text
-- Designing a resume-job matching engine
-- Creating interactive AI applications with Streamlit
-- Deploying portfolio-ready machine learning projects
+* Extracting structured information from unstructured documents
+* Building automated resume screening workflows
+* Applying NLP techniques for skill extraction
+* Developing interactive web applications with Streamlit
+* Deploying portfolio-ready data science projects
 
 ---
 
-# Author
+## Author
 
-## Aditya Hande
+Aditya Hande
 
 Aspiring AI Engineer | Data Scientist | Machine Learning Enthusiast
 
-
+GitHub:
+https://github.com/adithande
 
 ---
+
 

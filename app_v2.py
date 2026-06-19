@@ -2,7 +2,7 @@ import streamlit as st
 from PyPDF2 import PdfReader
 import re
 
-st.title("AI Resume Screening Assistant")
+st.title("Resume Screening Assistant")
 
 skills = [
     "python",
