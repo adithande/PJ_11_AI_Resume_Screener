@@ -65,9 +65,16 @@ if uploaded_file:
     missing_skills = list(
     set(job_skills) - set(resume_skills))
     st.metric("Match Score",f"{score:.2f}%")
+    st.progress(
+    int(score)
+    )
     st.subheader("Detected Skills")
 
-    st.write(resume_skills)
+    st.markdown(
+    " | ".join(
+        [f"`{skill}`" for skill in resume_skills]
+    )
+)
 
     st.subheader("Matched Skills")
 
@@ -79,9 +86,7 @@ if uploaded_file:
 
     st.write(missing_skills)
 
-    st.progress(
-    int(score)
-    )
+    
 
     if score >= 80:
 
