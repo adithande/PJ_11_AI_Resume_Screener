@@ -174,19 +174,18 @@ Candidate requires additional skill development.
 PJ_11_AI_Resume_Screener/
 
 │
-├── app.py
+├── app_v2.py
 ├── requirements.txt
 ├── README.md
 │
-├── resumes/
-│   └── sample_resume.pdf
+|
 │
 ├── notebooks/
 │   └── resume_screening.ipynb
 │
 └── assets/
-    ├── home_page.png
-    └── result_page.png
+    ├── resume_upload.png
+    └── result.png
 ```
 
 ---
@@ -228,6 +227,7 @@ Output:
 ## Resume Upload
 
 assets\resume_upload.png
+
 ---
 
 ## Results Page
